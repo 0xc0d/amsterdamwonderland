@@ -1,0 +1,192 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Icon from "../Icon.astro";
+import { t, type Locale } from "../../i18n";
+import { ADDRESS_LINE, mapsHref, waHref, hasWhatsApp, EMAIL } from "../../lib/config";
+import { copy, editions, getEdition } from "../../content/singles";
+import logo from "../../assets/logo-xbold.png";
+import profiles from "../../assets/w-two-profiles.jpg";
+import portrait from "../../assets/w-hands-drawing.jpg";
+// Photo by Georgie Devlin, https://www.pexels.com/photo/a-bowl-with-fruits-and-yogurt-8668602/
+import breakfast from "../../assets/breakfast-raspberries.jpg";
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const label = t(locale).nav.singles;
+const c = copy[locale];
+const [first, second] = c.headline.split(", ");
+const subtitle = "Amsterdam Wonderland singles night.";
+const photos = { vrijmibo: portrait, ontbijt: breakfast };
+const ask = (body: string) => hasWhatsApp
+  ? waHref + "?text=" + encodeURIComponent(body)
+  : "mailto:" + EMAIL + "?body=" + encodeURIComponent(body);
+---
+<Base locale={locale} path="/singles-events" title={c.headline + " " + subtitle} description={c.description}
+  pageType="CollectionPage" crumbs={[{ name: label }]} pageImage={profiles.src}>
+  <div class="shell">
+    <section class="poster">
+      <div class="intro">
+        <p class="eyebrow kicker">
+          {label}
+          <Image class="logo" src={logo} widths={[180, 360]} alt="" loading="eager" />
+          {c.age}
+        </p>
+        <hgroup>
+          <h1>{first}, <br />{second}</h1>
+          <p class="subtitle" lang="en">{subtitle}</p>
+        </hgroup>
+        <p class="lead">{c.lead}</p>
+        <p class="body">{c.intro}</p>
+        <p class="body">{c.experience}</p>
+        <a class="btn btn--solid" href="#agenda">{c.jump}<span aria-hidden="true">↓</span></a>
+      </div>
+      <Image class="painting" src={profiles} alt={c.alt} widths={[440, 720, 1000, 1300]}
+        sizes="(max-width: 760px) 100vw, (max-width: 1400px) 43vw, 600px"
+        loading="eager" fetchpriority="high" />
+    </section>
+
+    <section class="section--tight" id="agenda">
+      <h2 class="display-md">{c.agenda}</h2>
+      {editions.map((id) => {
+        const { time, price, dates } = getEdition(id, locale);
+        const event = c[id];
+        const fee = price && `${price} ${c.perPerson}`;
+        return (
+          <article id={id} class="rule edition">
+            <Image src={photos[id]} alt={event.alt} widths={[300, 540, 800]}
+              sizes="(max-width: 680px) 95vw, (max-width: 1400px) 22vw, 300px" loading="lazy" />
+            <div class="info">
+              <h3>{event.title}</h3>
+              <p>{event.text}</p>
+            </div>
+            <div class="when">
+              <ul class="dates">
+                {dates.map(({ iso, label, theme }) => (
+                  <li>
+                    {theme && <p class="eyebrow theme" lang="en">{theme}</p>}
+                    <time datetime={iso}>{label}</time>
+                  </li>
+                ))}
+                <li class="pending" hidden={dates.length > 0}>{c.tba}</li>
+              </ul>
+              {(time || price) && <p class="details">{[time, fee].filter(Boolean).join(" · ")}</p>}
+              <p class="small drinks">{price && "materials" in event && event.materials + " "}{c.drinks}</p>
+              <a class="link small" href={ask(c.message.replace("{event}", event.title))}>
+                <span class="undated">{c.ask}</span><span class="dated">{c.info}</span> <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    <section class="rule practical">
+      <h2 class="display-md">{c.visit}</h2>
+      <p>{c.practical}</p>
+      <div>
+        <p>{c.door}</p>
+        <a class="row small" href={hasWhatsApp ? waHref : "mailto:" + EMAIL}>
+          <Icon name={hasWhatsApp ? "whatsapp" : "mail"} size="1.1rem" />
+          {hasWhatsApp ? c.contact : EMAIL}
+        </a>
+        <a class="row small" href={mapsHref} target="_blank" rel="noopener">
+          <Icon name="pin" size="1.1rem" />{ADDRESS_LINE}
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Pages is static. Retire past dates in Amsterdam even between deployments.
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(new Date());
+  document.querySelectorAll(".dates").forEach((list) => {
+    list.querySelectorAll("time").forEach((date) => {
+      if (date.dateTime < today) date.closest("li")?.remove();
+    });
+    if (!list.querySelector("time")) list.querySelector(".pending")?.removeAttribute("hidden");
+  });
+</script>
+
+<style>
+  .poster {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    gap: clamp(1rem, 2vw, 1.875rem);
+    margin-top: var(--s4);
+  }
+  .intro {
+    container-type: inline-size;
+    padding: clamp(2rem, 4vw, 3.75rem);
+    background: #e792e3; /* Marie’s Date & Draw poster */
+  }
+  .kicker { display: flex; align-items: center; gap: .85rem; }
+  .logo { width: clamp(4.5rem, 7vw, 6.25rem); height: auto; }
+  h1 {
+    font-size: min(12cqw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: .98;
+    margin-block: .4em .25em;
+  }
+  .subtitle {
+    font-size: clamp(1.2rem, 5cqw, 1.875rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    margin-bottom: var(--s3);
+  }
+  .lead {
+    font: 500 var(--step-1)/1.3 var(--font-body);
+    max-width: 36ch;
+    text-wrap: balance;
+  }
+  .body { max-width: 52ch; margin-top: var(--s2); }
+  .btn { margin-top: var(--s3); gap: var(--s3); }
+  .btn:hover { background: #333; border-color: #333; }
+  .painting { width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 49%; }
+  #agenda, article { scroll-margin-top: 6rem; }
+  #agenda h2 { margin-bottom: var(--s2); }
+  .edition, .practical {
+    display: grid;
+    grid-template-columns: 22% 1fr 30%;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    padding-block: var(--s4);
+  }
+  .edition { align-items: center; }
+  #ontbijt img { object-position: 50% 54%; }
+  #vrijmibo img { object-position: 50% 55%; }
+  .edition img { width: 100%; aspect-ratio: 1.65; object-fit: cover; }
+  h3 { font: 700 var(--step-2)/1.15 var(--font-body); letter-spacing: -.025em; margin-bottom: .65rem; }
+  .info p, .practical p { max-width: 52ch; }
+  .dates { font-weight: 700; font-size: var(--step-1); line-height: 1.3; }
+  .theme { margin-bottom: .5rem; }
+  .dates:has(time) ~ a .undated, .dates:not(:has(time)) ~ a .dated { display: none; }
+  .details { margin-top: .35rem; font-weight: 700; }
+  .drinks { margin-top: .35rem; }
+  .when a { display: inline-block; margin-top: var(--s2); font-weight: 500; }
+  .when a:hover { color: inherit; border-color: currentColor; text-decoration: underline; }
+  .practical a { flex-wrap: nowrap; margin-top: .75rem; gap: .5rem; text-underline-offset: .2em; }
+  @media (max-width: 950px) {
+    .edition, .practical { grid-template-columns: 24% 1fr; gap: 1rem 2rem; }
+    .when, .practical div { grid-column: 2; }
+    .edition img { grid-row: span 2; aspect-ratio: 4/5; align-self: start; }
+  }
+  @media (max-width: 760px) {
+    .poster { grid-template-columns: 1fr; margin-top: var(--s2); }
+    .intro { min-width: 0; padding: clamp(1.2rem, 5vw, 2.5rem); }
+    .painting { height: auto; min-height: 0; aspect-ratio: 1.7; }
+    .kicker { gap: .6rem; letter-spacing: .12em; }
+  }
+  @media (max-width: 410px) {
+    .kicker { font-size: clamp(.57rem, 2.75vw, .6875rem); gap: 2.4vw; letter-spacing: .09em; }
+    .logo { width: 18vw; }
+  }
+  @media (max-width: 680px) {
+    .edition, .practical { grid-template-columns: 1fr; padding-block: var(--s3); }
+    .when, .practical div { grid-column: 1; }
+    .edition img { grid-row: auto; aspect-ratio: 2; }
+  }
+</style>
