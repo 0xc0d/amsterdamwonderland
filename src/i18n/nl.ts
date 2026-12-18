@@ -19,6 +19,7 @@ export const nl: Dict = {
   nav: {
     home: "Home",
     workshops: "Workshops",
+    singles: "Singles events",
     gallery: "Galerie",
     about: "Over ons",
     estimate: "Prijzen",
