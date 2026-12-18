@@ -12,6 +12,7 @@ const other = otherLocale(locale);
 
 const links = [
   { href: "/workshops", label: d.nav.workshops },
+  { href: "/singles-events", label: d.nav.singles },
   { href: "/gallery", label: d.nav.gallery },
   { href: "/about", label: d.nav.about },
   { href: "/estimate", label: d.nav.estimate },
@@ -183,9 +184,18 @@ const links = [
   .menu-link--cta { background: var(--ink); color: var(--paper); }
   .menu-link--cta:hover { background: var(--electric); color: var(--paper); }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .nav { display: none; }
     .menu { display: block; }
+  }
+  @media (max-width: 420px) {
+    .bar, .right { gap: .6rem; }
+    .wordmark .mark { height: 2rem; }
+    .wordmark { gap: .35rem; }
+    .wordmark-text { font-size: .68rem; }
+  }
+  @media (max-width: 355px) {
+    .wordmark-text { display: none; }
   }
   @media (max-width: 560px) {
     .cta { display: none; }
