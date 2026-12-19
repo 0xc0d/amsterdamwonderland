@@ -71,7 +71,14 @@ const ask = (body: string) => hasWhatsApp
                 <li class="pending" hidden={dates.length > 0}>{c.tba}</li>
               </ul>
               {(time || price) && <p class="details">{[time, fee].filter(Boolean).join(" · ")}</p>}
-              <p class="small drinks">{price && "materials" in event && event.materials + " "}{c.drinks}</p>
+              {"materials" in event && <p class="small drinks">{price && event.materials + " "}{c.drinks}</p>}
+              {id === "ontbijt" && dates[0]?.iso === "2027-01-03" && (
+                <p class="small drinks reservation">
+                  <a href="https://www.eventbrite.com/e/date-draw-zondagsontbijt-voor-singles-in-amsterdam-tickets-2006626378515">
+                    {locale === "nl" ? "Reserveer gratis je plek en betaal €15 bij aankomst." : "Reserve your spot for free and pay €15 on arrival."}
+                  </a>
+                </p>
+              )}
               <a class="link small" href={ask(c.message.replace("{event}", event.title))}>
                 <span class="undated">{c.ask}</span><span class="dated">{c.info}</span> <span aria-hidden="true">↗</span>
               </a>
@@ -164,6 +171,7 @@ const ask = (body: string) => hasWhatsApp
   .dates { font-weight: 700; font-size: var(--step-1); line-height: 1.3; }
   .theme { margin-bottom: .5rem; }
   .dates:has(time) ~ a .undated, .dates:not(:has(time)) ~ a .dated { display: none; }
+  .dates:not(:has(time[datetime="2027-01-03"])) ~ .reservation { display: none; }
   .details { margin-top: .35rem; font-weight: 700; }
   .drinks { margin-top: .35rem; }
   .when a { display: inline-block; margin-top: var(--s2); font-weight: 500; }
