@@ -184,6 +184,11 @@ const links = [
   .menu-link--cta { background: var(--ink); color: var(--paper); }
   .menu-link--cta:hover { background: var(--electric); color: var(--paper); }
 
+  .nav-link[href$="/singles-events/"],
+  .menu-link[href$="/singles-events/"] { color: #e792e3; }
+  .nav-link[href$="/singles-events/"]:is(:hover, [aria-current]) { border-color: currentColor; }
+  .menu-link[href$="/singles-events/"]:hover { background: var(--ink); }
+
   @media (max-width: 1100px) {
     .nav { display: none; }
     .menu { display: block; }
