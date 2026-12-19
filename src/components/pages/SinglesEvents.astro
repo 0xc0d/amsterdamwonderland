@@ -16,7 +16,7 @@ const { locale } = Astro.props;
 const label = t(locale).nav.singles;
 const c = copy[locale];
 const [first, second] = c.headline.split(", ");
-const subtitle = "Amsterdam Wonderland singles night.";
+const subtitle = "Amsterdam Wonderland Singles drinks or breakfast";
 const photos = { vrijmibo: portrait, ontbijt: breakfast };
 const ask = (body: string) => hasWhatsApp
   ? waHref + "?text=" + encodeURIComponent(body)
