@@ -45,7 +45,7 @@ export const copy = {
     vrijmibo: {
       title: "Vrijmibo",
       alt: "Handen met pastelkrijt bij een kleurrijk portret",
-      text: "Loop na je werk binnen en schuif aan. Blijf een halfuurtje of schilder door tot elf uur. Wij zorgen voor de borrelhapjes. Voor je avondeten zorg je zelf.",
+      text: "Loop na je werk binnen en schuif aan. Blijf een halfuurtje of schilder door tot elf uur. Wij zorgen voor de borrelhapjes.",
       materials: "De bijdrage is voor de materialen.",
     },
     ontbijt: {
@@ -77,7 +77,7 @@ export const copy = {
     vrijmibo: {
       title: "Friday drinks",
       alt: "Hands holding a pastel beside a colourful portrait",
-      text: "Drop in after work and pull up a chair. Stay for half an hour or keep painting until eleven. We’ll put out some snacks, so make your own plans for dinner.",
+      text: "Drop in after work and pull up a chair. Stay for half an hour or keep painting until eleven. We’ll put out some snacks.",
       materials: "The fee covers art materials.",
     },
     ontbijt: {
