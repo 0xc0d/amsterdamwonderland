@@ -1,0 +1,13 @@
+{
+  "vrijmibo": {
+    "dates": ["2027-01-15"],
+    "themes": { "2027-01-15": "Dry January Edition" },
+    "time": "17:00–23:00",
+    "price": "€10"
+  },
+  "ontbijt": {
+    "dates": [],
+    "time": "",
+    "price": "€10"
+  }
+}

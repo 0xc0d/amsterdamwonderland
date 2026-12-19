@@ -20,6 +20,7 @@ export const en = {
   nav: {
     home: "Home",
     workshops: "Workshops",
+    singles: "Singles events",
     gallery: "Gallery",
     about: "About",
     estimate: "Prices",
