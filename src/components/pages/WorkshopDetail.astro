@@ -9,6 +9,7 @@ import { workshopFaq } from "../../content/faq";
 import { MIN_GROUP, STUDIO_CAPACITY, MODEL_FEE } from "../../lib/pricing";
 
 import totes from "../../assets/merchandise-totes.png";
+import merchTeam from "../../assets/merchandise-team.webp";
 import lifeDrawing from "../../assets/life-drawing.jpg";
 import lifeModelSetup from "../../assets/life-model-setup.jpg";
 import ink from "../../assets/mixed-media-ink.jpg";
@@ -110,6 +111,17 @@ const heroAlt = locale === "nl"
           {w.body.map((para) => <p>{para}</p>)}
         </div>
 
+        {w.slug === "merchandise" && (
+          <figure class="merch-team">
+            <Image src={merchTeam} width={1440} height={960} fit="cover" position="center"
+              widths={[480, 768, 1080, 1440]} sizes="(max-width: 800px) 95vw, (max-width: 1440px) 55vw, 800px"
+              alt={locale === "nl"
+                ? "Acht deelnemers laten hun tassen met hetzelfde gezeefdrukte portret zien"
+                : "Eight participants show their bags screen-printed with the same portrait"} />
+            <figcaption>{locale === "nl" ? "maak merch van je eigen baas!" : "Turn your boss into merch!"}</figcaption>
+          </figure>
+        )}
+
         <div class="rule outcomes">
           <p class="eyebrow acc">{d.workshopsPage.takeaway}</p>
           <ul class="olist">
@@ -168,6 +180,8 @@ const heroAlt = locale === "nl"
   .fact { border-top: var(--rule) solid var(--line); padding-block-start: 0.7rem; }
   .fact dd { font-size: var(--step-0); margin-block-start: 0.35rem; }
   .acts { margin-block-start: var(--s4); }
+  .merch-team img { width: 100%; border: var(--rule) solid var(--line); }
+  .merch-team figcaption { margin-top: var(--s1); font-weight: 700; }
 
   .intro { font-family: var(--font-accent); font-size: var(--step-2); line-height: 1.3; }
   .acc { color: var(--electric); }
